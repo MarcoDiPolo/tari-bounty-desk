@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Consultez les primes publiques de Tari et repérez celles auxquelles vous pouvez contribuer.">
+  <title>Bureau des primes Tari</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogue">Aller au catalogue</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="./index.html" aria-label="Bureau des primes Tari, accueil">
+        <span class="glyph" aria-hidden="true"></span>
+        <span>Tari <b>Bounty Desk</b></span>
+      </a>
+      <a class="source-link" href="https://github.com/tari-project/bounties">Tableau officiel <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Bureau des primes</h1>
+        <p>Repérez les missions Tari ouvertes aux contributeurs et vérifiez si vous pouvez y répondre.</p>
+      </div>
+      <div class="source">
+        <button id="refresh" type="button">Actualiser le tableau</button>
+        <p id="source-status" role="status">Chargement du catalogue…</p>
+        <time id="as-of"></time>
+      </div>
+    </div>
+
+    <section class="summary" aria-label="Répartition des fiches">
+      <div class="metric first"><span class="metric-label">Accessibles selon votre profil</span><strong id="count-eligible">…</strong></div>
+      <div class="metric"><span class="metric-label">Conditions à vérifier</span><strong id="count-review">…</strong></div>
+      <div class="metric"><span class="metric-label">Réservées à un bénéficiaire</span><strong id="count-invitation">…</strong></div>
+    </section>
+
+    <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <h2 id="catalogue-title">Catalogue</h2>
+        <p id="results-count" role="status"></p>
+      </div>
+      <div class="controls" role="search" aria-label="Recherche et filtres du catalogue">
+        <label for="search" class="search-field">
+          Rechercher une fiche
+          <input id="search" type="search" placeholder="Titre, dépôt ou numéro" autocomplete="off">
+        </label>
+        <label for="filter">
+          Afficher
+          <select id="filter">
+            <option value="active" selected>Fiches actives</option>
+            <option value="all">Toutes les fiches</option>
+            <option value="eligible">Accessibles selon votre profil</option>
+            <option value="review">Conditions à vérifier</option>
+            <option value="hardware">Matériel requis</option>
+            <option value="invitation">Bénéficiaire désigné</option>
+            <option value="closed">Terminées</option>
+          </select>
+        </label>
+        <label for="threads" class="hardware">
+          Processeurs logiques Windows
+          <input id="threads" type="number" inputmode="numeric" min="1" step="1" placeholder="Inconnu" aria-describedby="hardware-help">
+        </label>
+        <p id="hardware-help">Pour la mission <a href="https://github.com/tari-project/universe/issues/3299">#3299</a>, indiquez le nombre de processeurs logiques d'un PC Windows physique auquel vous avez accès.</p>
+      </div>
+      <div class="table-shell">
+        <table aria-label="Fiches du programme de primes Tari">
+          <thead>
+            <tr><th scope="col">Mission</th><th scope="col">Dépôt</th><th scope="col">Niveau</th><th scope="col">Prime en XTM</th><th scope="col">Accès</th></tr>
+          </thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p id="empty" hidden>Aucune fiche ne correspond à ces critères.</p>
+        <noscript><p>Activez JavaScript pour filtrer le catalogue, ou consultez le <a href="https://github.com/tari-project/bounties">tableau officiel</a>.</p></noscript>
+      </div>
+      <p class="payment-note">Une prime affichée indique le montant annoncé en XTM. L'équipe Tari décide de l'attribution et du partage éventuel après examen du travail. Le versement intervient séparément. <a href="https://github.com/tari-project/bounties/blob/main/GUIDELINES.md">Lire les conditions</a></p>
+    </section>
+  </main>
+  <footer class="wrap">Outil indépendant de consultation du programme public de Tari. <a href="./source.zip" download>Télécharger le code source</a></footer>
+</body>
+</html>
